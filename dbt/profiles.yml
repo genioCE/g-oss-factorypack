@@ -1,0 +1,13 @@
+factorypack:
+  target: dev
+  outputs:
+    dev:
+      type: trino
+      method: none
+      user: "{{ env_var('TRINO_USER','trino') }}"
+      host: "{{ env_var('TRINO_HOST','trino') }}"
+      port: "{{ env_var('TRINO_PORT','8080') | int }}"
+      http_scheme: http
+      database: iceberg
+      schema: oee
+      threads: 4

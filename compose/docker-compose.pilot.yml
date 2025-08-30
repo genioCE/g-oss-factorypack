@@ -1,0 +1,37 @@
+version: "3.9"
+services:
+  emqx:
+    image: emqx/emqx:5.7
+    environment:
+      - EMQX_DASHBOARD__DEFAULT_PASSWORD=${EMQX_DASHBOARD_PASSWORD:-public}
+      - EMQX_DASHBOARD__DEFAULT_USERNAME=${EMQX_DASHBOARD_USERNAME:-admin}
+    ports:
+      - "1883:1883"
+      - "18083:18083"
+
+  victoriametrics:
+    image: victoriametrics/victoria-metrics:latest
+    ports: ["8428:8428"]
+    command:
+      - "--selfScrapeInterval=0"
+
+  grafana:
+    image: grafana/grafana:latest
+    environment:
+      - GF_SECURITY_ADMIN_USER=${GRAFANA_ADMIN_USER:-admin}
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASS:-admin}
+    ports:
+      - "3000:3000"
+    volumes:
+      - ../grafana/dashboards:/var/lib/grafana/dashboards
+      - ../grafana/provisioning:/etc/grafana/provisioning
+
+  nodered:
+    image: nodered/node-red:latest
+    ports: ["1880:1880"]
+
+  telegraf:
+    image: telegraf:1.30
+    depends_on: [ emqx, victoriametrics ]
+    volumes:
+      - ../telegraf/telegraf.opcua.sample.conf:/etc/telegraf/telegraf.conf:ro

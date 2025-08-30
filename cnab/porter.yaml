@@ -1,0 +1,31 @@
+name: factorypack
+version: 0.1.0
+description: CNAB bundle for FactoryPack overlays
+registry: example.azurecr.io/unused
+parameters:
+  - name: namespace
+    type: string
+    default: factory
+mixins:
+  - helm3
+install:
+  - helm3:
+      name: factorypack
+      chart: ../helm/factorypack
+      namespace: "{{ bundle.parameters.namespace }}"
+      replace: true
+      wait: true
+      values:
+        - ../helm/factorypack/values.yaml
+upgrade:
+  - helm3:
+      name: factorypack
+      chart: ../helm/factorypack
+      namespace: "{{ bundle.parameters.namespace }}"
+      wait: true
+      values:
+        - ../helm/factorypack/values.yaml
+uninstall:
+  - helm3:
+      releases: [ "factorypack" ]
+      purge: true

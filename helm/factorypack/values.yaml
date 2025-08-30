@@ -1,0 +1,10 @@
+namespace: factory
+
+images:
+  emqx: emqx/emqx:5.7
+  victoriametrics: victoriametrics/victoria-metrics:latest
+  grafana: grafana/grafana:latest
+
+grafana:
+  adminUser: admin
+  adminPass: admin

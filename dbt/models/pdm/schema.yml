@@ -1,0 +1,12 @@
+version: 2
+models:
+  - name: stg_vibration
+    columns:
+      - name: ts
+        tests: [not_null]
+      - name: machine_id
+        tests: [not_null]
+  - name: fct_pdm_anomalies
+    columns:
+      - name: is_anomaly
+        tests: [not_null]

@@ -1,0 +1,16 @@
+version: 2
+models:
+  - name: stg_scanner_events
+    columns:
+      - name: ts
+        tests: [not_null]
+      - name: station_id
+        tests: [not_null]
+  - name: fct_lot_flow
+    columns:
+      - name: lot_id
+        tests: [not_null]
+  - name: fct_serial_flow
+    columns:
+      - name: serial
+        tests: [not_null]

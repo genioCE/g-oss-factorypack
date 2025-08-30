@@ -1,0 +1,6 @@
+apiVersion: v2
+name: factorypack
+description: Factory overlays (OEE, Trace, PdM, Vision) on OSS data plane
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

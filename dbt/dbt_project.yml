@@ -1,0 +1,16 @@
+name: "factorypack"
+version: "0.1.0"
+config-version: 2
+profile: "factorypack"
+model-paths: ["models"]
+models:
+  factorypack:
+    +materialized: table
+    oee:
+      +schema: oee
+    trace:
+      +schema: trace
+    pdm:
+      +schema: pdm
+    vision:
+      +schema: vision

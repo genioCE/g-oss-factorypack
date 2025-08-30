@@ -1,0 +1,8 @@
+version: 2
+models:
+  - name: stg_inspections
+    columns:
+      - name: ts
+        tests: [not_null]
+      - name: station_id
+        tests: [not_null]

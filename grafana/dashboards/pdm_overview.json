@@ -1,0 +1,22 @@
+{
+  "title": "Pdm Overview",
+  "timezone": "browser",
+  "panels": [
+    {
+      "type": "text",
+      "title": "Placeholder",
+      "gridPos": {
+        "w": 24,
+        "h": 8,
+        "x": 0,
+        "y": 0
+      },
+      "options": {
+        "content": "Replace with real panels after wiring time series.",
+        "mode": "markdown"
+      }
+    }
+  ],
+  "schemaVersion": 39,
+  "version": 1
+}
